@@ -1,0 +1,2 @@
+input_edges_without_self_loops,unique_undirected_edges,communities,modularity,largest_community,global_illicit_rate
+2822983.0,2772474.0,887.0,0.9212121253879861,72619.0,0.053762144154601

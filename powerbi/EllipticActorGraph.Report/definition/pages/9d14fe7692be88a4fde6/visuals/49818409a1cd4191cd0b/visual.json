@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "49818409a1cd4191cd0b",
+  "position": {
+    "x": 24,
+    "y": 14,
+    "z": 0,
+    "height": 62,
+    "width": 1232,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Elliptic++ actor graph — community structure and illicit enrichment",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "20pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Leiden communities on the wallet-to-wallet graph (2.77M edges). Unsupervised clustering vs. graph communities, tested with a permutation null.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#666666",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

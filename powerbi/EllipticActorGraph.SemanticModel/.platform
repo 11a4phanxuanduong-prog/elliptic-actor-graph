@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "EllipticActorGraph"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "23caff02-5336-a43e-edcd-e085d53e10da"
+  }
+}

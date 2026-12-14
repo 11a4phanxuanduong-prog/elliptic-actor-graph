@@ -1,0 +1,78 @@
+table graph_summary
+	lineageTag: 7b28b462-30b4-3e87-b9a2-e14c3d25c300
+
+	measure 'Leiden communities' = MAX(graph_summary[communities])
+		formatString: #,0
+		lineageTag: 3e554087-f596-3023-c412-48419e45ad06
+
+	measure 'Graph modularity' = MAX(graph_summary[modularity])
+		formatString: 0.000
+		lineageTag: 4f141865-aa07-b58d-f9bb-c79b4d934ab5
+
+	measure 'Unique edges' = MAX(graph_summary[unique_undirected_edges]) / 1000000
+		formatString: 0.00"M"
+		lineageTag: 5fa48dcc-ea90-e9d1-d39e-9cf5dc02d1db
+
+	measure 'Global illicit rate' = MAX(graph_summary[global_illicit_rate])
+		formatString: 0.0%
+		lineageTag: 68282a27-bbca-e307-9a9b-17136d7222f6
+
+	column input_edges_without_self_loops
+		dataType: double
+		lineageTag: d17b93a7-a634-7a3f-affd-42c9c2cad53e
+		summarizeBy: sum
+		sourceColumn: input_edges_without_self_loops
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_undirected_edges
+		dataType: double
+		lineageTag: c35b9a84-cb3f-7ed5-2bc7-9ea3f01d43d1
+		summarizeBy: sum
+		sourceColumn: unique_undirected_edges
+
+		annotation SummarizationSetBy = Automatic
+
+	column communities
+		dataType: double
+		lineageTag: b0b12c3b-8e52-2fbc-3990-01b889e24d60
+		summarizeBy: sum
+		sourceColumn: communities
+
+		annotation SummarizationSetBy = Automatic
+
+	column modularity
+		dataType: double
+		lineageTag: 24f98288-83d2-c229-4cae-f6b1c5b6e377
+		summarizeBy: sum
+		sourceColumn: modularity
+
+		annotation SummarizationSetBy = Automatic
+
+	column largest_community
+		dataType: double
+		lineageTag: 06e021af-2fd3-9a18-ecc2-09aeb465f3a2
+		summarizeBy: sum
+		sourceColumn: largest_community
+
+		annotation SummarizationSetBy = Automatic
+
+	column global_illicit_rate
+		dataType: double
+		lineageTag: be6b6c9b-7c67-dbfc-e424-ab7064b3c96f
+		summarizeBy: sum
+		sourceColumn: global_illicit_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition graph_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "graph_summary.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"input_edges_without_self_loops", type number}, {"unique_undirected_edges", type number}, {"communities", type number}, {"modularity", type number}, {"largest_community", type number}, {"global_illicit_rate", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

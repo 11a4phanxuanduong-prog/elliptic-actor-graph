@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "eee9d6c9f57ee65f87bb",
+  "position": {
+    "x": 24,
+    "y": 698,
+    "z": 11000,
+    "height": 18,
+    "width": 1232,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Built in Power BI Desktop from the project's own result files · Phan Xuan Duong",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#8a9099",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

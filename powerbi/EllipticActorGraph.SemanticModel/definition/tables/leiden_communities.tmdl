@@ -1,0 +1,98 @@
+table leiden_communities
+	lineageTag: 87d81c1a-446b-4bd2-72c7-491b032c4c89
+
+	column enrichment_rank = RANKX(ALL(leiden_communities), leiden_communities[enrichment], , DESC, Dense)
+		dataType: int64
+		lineageTag: f5dc25e4-bf76-341f-383b-126bd43b125c
+		summarizeBy: none
+
+	measure 'Illicit enrichment' = AVERAGE(leiden_communities[enrichment])
+		formatString: 0.0"×"
+		lineageTag: ac0b9e69-63ff-e480-527b-de584f814e06
+
+	measure 'Max enrichment' = MAX(leiden_communities[enrichment])
+		formatString: 0.0"×"
+		lineageTag: 8f25d726-c783-0b1f-cb65-8f4360d2ba79
+
+	measure 'Community size' = SUM(leiden_communities[cluster_size])
+		formatString: #,0
+		lineageTag: 7a7480ca-469c-b4ac-b844-7ef68fb27b0c
+
+	measure 'Illicit rate' = DIVIDE(SUM(leiden_communities[illicit_count]), SUM(leiden_communities[known_count]))
+		formatString: 0%
+		lineageTag: 710272fe-23e7-3c00-70a1-4ef7b5ab14e1
+
+	measure 'Communities tested' = COUNTROWS(leiden_communities)
+		formatString: #,0
+		lineageTag: 921178d4-acbc-9ebe-9ba3-021e9a043b50
+
+	column community
+		dataType: string
+		lineageTag: 2f2a9206-11d0-cbdd-033f-6caa133e4a1d
+		summarizeBy: none
+		sourceColumn: community
+
+		annotation SummarizationSetBy = Automatic
+
+	column cluster_size
+		dataType: int64
+		formatString: 0
+		lineageTag: c79f0e04-3a58-b91d-a89b-9a845fced19c
+		summarizeBy: sum
+		sourceColumn: cluster_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column illicit_count
+		dataType: int64
+		formatString: 0
+		lineageTag: cbb90156-2052-1e58-8177-806614248b2c
+		summarizeBy: sum
+		sourceColumn: illicit_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column known_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b90ad1e-8ade-5641-19b6-01abfd1acfda
+		summarizeBy: sum
+		sourceColumn: known_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column illicit_rate
+		dataType: double
+		lineageTag: 8b103f8f-f7bb-2132-c94a-70f64760cac2
+		summarizeBy: sum
+		sourceColumn: illicit_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column global_illicit_rate
+		dataType: double
+		lineageTag: 1d91bc67-29b7-9491-7d73-29af131cd3c1
+		summarizeBy: sum
+		sourceColumn: global_illicit_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column enrichment
+		dataType: double
+		lineageTag: 72029e38-d1dd-11b3-c9b8-719d88f57dbb
+		summarizeBy: sum
+		sourceColumn: enrichment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition leiden_communities = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "leiden_communities.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"community", type text}, {"cluster_size", Int64.Type}, {"illicit_count", Int64.Type}, {"known_count", Int64.Type}, {"illicit_rate", type number}, {"global_illicit_rate", type number}, {"enrichment", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

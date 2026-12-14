@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "EllipticActorGraph"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8653da45-34ea-a6b9-9e77-8f7017b69f14"
+  }
+}

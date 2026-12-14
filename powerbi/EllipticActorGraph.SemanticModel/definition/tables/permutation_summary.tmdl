@@ -1,0 +1,85 @@
+table permutation_summary
+	lineageTag: 64e27eef-449f-f54f-88a6-6f33ace35211
+
+	measure 'Observed max enrichment' = MAX(permutation_summary[observed_max_enrichment])
+		formatString: 0.0"×"
+		lineageTag: 21bdbc8b-9d13-4e50-7d74-a8f91eed97b2
+
+	measure 'Null 95th percentile' = MAX(permutation_summary[null_95_max_enrichment])
+		formatString: 0.0"×"
+		lineageTag: 78e98103-b3ca-31fe-ecab-5e9e32ce20d6
+
+	measure 'Permutation p-value' = MIN(permutation_summary[empirical_p_value])
+		formatString: 0.0000
+		lineageTag: cbb482e6-ab15-5159-e58e-cc691f59d682
+
+	column minimum_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 664ad861-543a-242b-545b-4c7886767d02
+		summarizeBy: sum
+		sourceColumn: minimum_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column permutations
+		dataType: int64
+		formatString: 0
+		lineageTag: d9fb2e51-c2c0-b0d5-5e80-fc882644e634
+		summarizeBy: sum
+		sourceColumn: permutations
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_max_enrichment
+		dataType: double
+		lineageTag: b4527a84-23ba-5baa-a11c-ce1712466329
+		summarizeBy: sum
+		sourceColumn: observed_max_enrichment
+
+		annotation SummarizationSetBy = Automatic
+
+	column null_mean_max_enrichment
+		dataType: double
+		lineageTag: 561cac7b-cd31-c47f-7174-aa5f919fd41a
+		summarizeBy: sum
+		sourceColumn: null_mean_max_enrichment
+
+		annotation SummarizationSetBy = Automatic
+
+	column null_95_max_enrichment
+		dataType: double
+		lineageTag: c6510b95-6599-345b-d255-4c5b56792aef
+		summarizeBy: sum
+		sourceColumn: null_95_max_enrichment
+
+		annotation SummarizationSetBy = Automatic
+
+	column empirical_p_value
+		dataType: double
+		lineageTag: c85d5c89-7a8d-7333-36e7-e236c105c8ab
+		summarizeBy: sum
+		sourceColumn: empirical_p_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_size_label
+		dataType: string
+		lineageTag: a2529094-c1a1-1d5f-c63e-e8be252ccf7b
+		summarizeBy: none
+		sourceColumn: min_size_label
+		sortByColumn: minimum_size
+
+		annotation SummarizationSetBy = Automatic
+
+	partition permutation_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "permutation_summary.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"minimum_size", Int64.Type}, {"permutations", Int64.Type}, {"observed_max_enrichment", type number}, {"null_mean_max_enrichment", type number}, {"null_95_max_enrichment", type number}, {"empirical_p_value", type number}, {"min_size_label", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

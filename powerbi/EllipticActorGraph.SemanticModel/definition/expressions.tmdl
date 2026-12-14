@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\asus\github_portfolio\elliptic-actor-graph\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bb7d039e-8186-01ed-fe06-2e440a55d9cc
+
+	annotation PBI_ResultType = Text
+

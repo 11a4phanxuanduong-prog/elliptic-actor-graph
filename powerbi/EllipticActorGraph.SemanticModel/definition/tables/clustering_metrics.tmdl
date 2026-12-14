@@ -1,0 +1,115 @@
+table clustering_metrics
+	lineageTag: d2eda2b0-ce1c-705d-9f68-0114e7ac737c
+
+	column 'Clustering method' = SWITCH(clustering_metrics[method], "kmeans_4", "K-means k=4", "kmeans_8", "K-means k=8", "kmeans_12", "K-means k=12", "hdbscan", "HDBSCAN", clustering_metrics[method])
+		dataType: string
+		lineageTag: 9b0dd8b8-e63c-f9ec-d0fc-0b4159fdf555
+		summarizeBy: none
+		sortByColumn: method_order
+
+	column method_order = SWITCH(clustering_metrics[method], "kmeans_4", 1, "kmeans_8", 2, "kmeans_12", 3, 4)
+		dataType: int64
+		lineageTag: 5e2d8eec-ca70-d080-efca-a4b6def7a97a
+		summarizeBy: none
+
+	measure 'Silhouette score' = AVERAGE(clustering_metrics[silhouette])
+		formatString: 0.00
+		lineageTag: bf686c05-d63f-c046-1ef2-e5e90afd4552
+
+	measure 'ARI vs known labels' = AVERAGE(clustering_metrics[ari_known])
+		formatString: 0.00
+		lineageTag: fc8e41d9-f8c9-c720-90c4-54109179593f
+
+	column method
+		dataType: string
+		lineageTag: ba79e2ab-902a-fc5e-bfd2-f36a1fa3cb6f
+		summarizeBy: none
+		sourceColumn: method
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_clusters
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a311378-b6f6-ae51-1939-7fe2360014e7
+		summarizeBy: sum
+		sourceColumn: n_clusters
+
+		annotation SummarizationSetBy = Automatic
+
+	column noise_fraction
+		dataType: double
+		lineageTag: 18da9b64-94a0-e6a7-eabd-ff1ff4fd6d08
+		summarizeBy: sum
+		sourceColumn: noise_fraction
+
+		annotation SummarizationSetBy = Automatic
+
+	column silhouette
+		dataType: double
+		lineageTag: 9cad9dc0-0f55-379e-9b6b-481e3b3990e6
+		summarizeBy: sum
+		sourceColumn: silhouette
+
+		annotation SummarizationSetBy = Automatic
+
+	column davies_bouldin
+		dataType: double
+		lineageTag: 2748deba-8993-3186-e296-cbdecc7303e5
+		summarizeBy: sum
+		sourceColumn: davies_bouldin
+
+		annotation SummarizationSetBy = Automatic
+
+	column calinski_harabasz
+		dataType: double
+		lineageTag: 7cdefd0d-8d9d-139c-a2de-40b05f2d59df
+		summarizeBy: sum
+		sourceColumn: calinski_harabasz
+
+		annotation SummarizationSetBy = Automatic
+
+	column ari_known
+		dataType: double
+		lineageTag: 568c6faa-d63a-d7a9-76f9-8d184536d84a
+		summarizeBy: sum
+		sourceColumn: ari_known
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmi_known
+		dataType: double
+		lineageTag: cbb45ee0-d238-ce99-1493-29cfd8520f5e
+		summarizeBy: sum
+		sourceColumn: nmi_known
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e9af09f-706a-41e7-e83b-0b55e1cf700f
+		summarizeBy: sum
+		sourceColumn: sample_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column pca_variance
+		dataType: double
+		lineageTag: cfb1d789-3b71-b07a-0480-1470df456d52
+		summarizeBy: sum
+		sourceColumn: pca_variance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition clustering_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "clustering_metrics.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"method", type text}, {"n_clusters", Int64.Type}, {"noise_fraction", type number}, {"silhouette", type number}, {"davies_bouldin", type number}, {"calinski_harabasz", type number}, {"ari_known", type number}, {"nmi_known", type number}, {"sample_size", Int64.Type}, {"pca_variance", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

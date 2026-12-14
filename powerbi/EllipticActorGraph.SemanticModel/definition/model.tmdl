@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "graph_summary", "clustering_metrics", "leiden_communities", "permutation_summary"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table graph_summary
+ref table clustering_metrics
+ref table leiden_communities
+ref table permutation_summary
+
+ref cultureInfo en-US
+

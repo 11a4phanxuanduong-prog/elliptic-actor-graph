@@ -12,6 +12,7 @@
 - [Challenges](#-challenges)
 - [Pipeline](#-pipeline)
 - [Methods Compared](#-methods-compared)
+- [Power BI Dashboard](#-power-bi-dashboard)
 - [Key Results](#-key-results)
 - [Project Structure](#-project-structure)
 - [How to Run](#-how-to-run)
@@ -61,6 +62,25 @@ Six unsupervised methods were run on the same preprocessing pipeline, graph and 
 | Graph representation learning | **Node2Vec + KMeans**, **GAE + KMeans** |
 | Feature-only baselines | KMeans, HDBSCAN |
 
+## 📈 Power BI Dashboard
+<img src="powerbi/dashboard.png" width="900" alt="Power BI dashboard: clustering silhouette vs ARI, enrichment vs permutation null, top Leiden communities and illicit rate vs community size" />
+
+Built in Power BI Desktop from the result tables in [`results/`](results/) (clustering metrics, Leiden memberships and enrichment, permutation summary), extracted to [`powerbi/data/`](powerbi/data/).
+
+- **Weighted Leiden** splits the actor graph (2.77M unique undirected edges) into **887 communities** with modularity **0.921**.
+- **One community (C40) is 12.3× richer in illicit actors** than the 5.4% baseline among labelled wallets. Across 100 label permutations the 95th-percentile maximum is only 3.1×, 2.0× and 1.5× for minimum community sizes 30, 100 and 500 (empirical p = 0.0099).
+- **Feature-only clustering looks good internally but does not find illicit groups:** on a 20,000-wallet sample, K-means and HDBSCAN reach silhouettes of 0.41–0.77, yet ARI against the known labels is −0.03 to −0.01.
+
+<details>
+<summary><b>Open the dashboard in Power BI Desktop</b></summary>
+
+The dashboard is a **Power BI Project** ([`powerbi/EllipticActorGraph.pbip`](powerbi/)): the semantic model (TMDL) and the report (PBIR) are plain-text files, so every change shows up as a normal Git diff. It reads only the small CSV extracts in [`powerbi/data/`](powerbi/data/).
+
+1. Install Power BI Desktop and turn on the Power BI Project (PBIP), TMDL and PBIR options under *File → Options and settings → Options → Preview features* (newer versions may already have them on).
+2. Open `powerbi/EllipticActorGraph.pbip`.
+3. *Home → Transform data → Edit parameters* → set **DataFolder** to the full path of this repo's `powerbi\data\` folder (keep the trailing `\`), then click **Refresh**.
+</details>
+
 ## 📊 Key Results
 <img src="figures/paper_results_summary.png" width="800" alt="Results summary" />
 
@@ -105,4 +125,4 @@ labels = bundle["model"].predict(embedding)
 ```
 
 ## 🛠 Tech Stack
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![SciPy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=for-the-badge&logo=scipy&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![NetworkX](https://img.shields.io/badge/NetworkX-2C5BB4?style=for-the-badge) ![igraph/Leiden](https://img.shields.io/badge/igraph_%7C_Leiden-4B8BBE?style=for-the-badge) ![Jupyter](https://img.shields.io/badge/jupyter-%23FA0F00.svg?style=for-the-badge&logo=jupyter&logoColor=white)
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![SciPy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=for-the-badge&logo=scipy&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![NetworkX](https://img.shields.io/badge/NetworkX-2C5BB4?style=for-the-badge) ![igraph/Leiden](https://img.shields.io/badge/igraph_%7C_Leiden-4B8BBE?style=for-the-badge) ![Jupyter](https://img.shields.io/badge/jupyter-%23FA0F00.svg?style=for-the-badge&logo=jupyter&logoColor=white) ![Power BI](https://img.shields.io/badge/power_bi-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
