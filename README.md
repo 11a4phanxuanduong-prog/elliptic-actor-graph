@@ -28,7 +28,7 @@ This project studies **community detection and clustering at the actor (wallet-a
 | Dataset fact | Value |
 |---|---|
 | Actors (wallet addresses) | **822,942** |
-| AddrAddr edges | **2,868,964** |
+| AddrAddr edge rows | **2,868,964** (2,772,474 unique undirected edges after removing self-loops and duplicates) |
 | Illicit / Licit / Unknown | 1.73% / 30.51% / 67.76% |
 
 <img src="figures/full_actor_graph_adjacency_density.png" width="700" alt="Actor graph density" />
